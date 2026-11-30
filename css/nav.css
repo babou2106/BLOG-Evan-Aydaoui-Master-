@@ -7,11 +7,20 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  background-color: rgba(249, 248, 246, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Le fond flouté est sur un pseudo-élément : un backdrop-filter posé sur la
+   barre elle-même piégerait le menu mobile (position: fixed) à l'intérieur. */
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: rgba(249, 248, 246, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .navbar.scrolled {
@@ -54,7 +63,7 @@
   line-height: 1.2;
 }
 
-/* LIENS */
+/* LIENS (bureau) */
 .nav-links {
   display: flex;
   align-items: center;
@@ -62,17 +71,37 @@
 }
 
 .nav-links li a {
-  padding: 0.45rem 0.9rem;
+  position: relative;
+  display: block;
+  padding: 0.6rem 1rem;
   border-radius: 6px;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   font-weight: 500;
-  color: var(--text-secondary);
-  transition: color 0.2s ease, background-color 0.2s ease;
+  color: #4a4a4a;
+  transition: color 0.2s ease;
+}
+
+/* Soulignement animé au survol */
+.nav-links li a:not(.nav-cta)::after {
+  content: '';
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.2rem;
+  height: 2px;
+  background-color: var(--accent-secondary);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-links li a:not(.nav-cta):hover::after {
+  transform: scaleX(1);
 }
 
 .nav-links li a:hover {
   color: var(--text-main);
-  background-color: rgba(0, 0, 0, 0.04);
 }
 
 .nav-links li a.active {
@@ -80,12 +109,18 @@
   font-weight: 600;
 }
 
+.nav-links li a.active:not(.nav-cta)::after {
+  transform: scaleX(1);
+  background-color: var(--accent-primary);
+}
+
 /* CTA dans la nav */
 .nav-links li a.nav-cta {
   background-color: var(--accent-primary);
   color: #fff;
-  padding: 0.45rem 1.1rem;
+  padding: 0.6rem 1.25rem;
   margin-left: 0.5rem;
+  transition: background-color 0.2s ease;
 }
 
 .nav-links li a.nav-cta:hover {
@@ -93,30 +128,36 @@
   color: #fff;
 }
 
-/* BURGER */
+/* BOUTON BURGER (masqué sur grand écran) */
 .nav-burger {
   display: none;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 5px;
+  width: 46px;
+  height: 46px;
+  margin-right: -0.6rem;
   cursor: pointer;
   background: none;
   border: none;
-  padding: 0.5rem;
-  border-radius: 6px;
+  border-radius: 10px;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color 0.2s ease;
 }
 
-.nav-burger:hover {
-  background-color: rgba(0, 0, 0, 0.04);
+.nav-burger:hover,
+.nav-burger:active {
+  background-color: rgba(0, 0, 0, 0.05);
 }
 
 .nav-burger span {
   display: block;
-  width: 22px;
+  width: 24px;
   height: 2px;
   background-color: var(--text-main);
   border-radius: 2px;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition: transform 0.3s ease, opacity 0.2s ease;
 }
 
 .nav-burger.active span:nth-child(1) {
@@ -129,4 +170,123 @@
 
 .nav-burger.active span:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =========================================
+   NAVIGATION MOBILE ET TABLETTE (≤ 900px)
+   Menu plein écran sous la barre
+   ========================================= */
+html.menu-open,
+html.menu-open body {
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .nav-burger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 68px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 1.5rem 2.5rem;
+    background-color: var(--bg-main);
+    border-top: 1px solid var(--separator);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.3s;
+  }
+
+  .nav-links.nav-open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.25s ease,
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s;
+  }
+
+  .nav-links li {
+    border-bottom: 1px solid var(--separator);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .nav-links li:last-child {
+    border-bottom: none;
+  }
+
+  .nav-links.nav-open li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .nav-links.nav-open li:nth-child(1) { transition-delay: 0.04s; }
+  .nav-links.nav-open li:nth-child(2) { transition-delay: 0.08s; }
+  .nav-links.nav-open li:nth-child(3) { transition-delay: 0.12s; }
+  .nav-links.nav-open li:nth-child(4) { transition-delay: 0.16s; }
+  .nav-links.nav-open li:nth-child(5) { transition-delay: 0.2s; }
+
+  /* Grandes zones de toucher, faciles à viser au pouce */
+  .nav-links li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 62px;
+    padding: 0 0.25rem;
+    border-radius: 0;
+    font-family: var(--font-title);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  /* Le soulignement du bureau devient une flèche */
+  .nav-links li a:not(.nav-cta)::after {
+    position: static;
+    height: auto;
+    background: none;
+    transform: none;
+    content: '›';
+    font-family: var(--font-body);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--accent-secondary);
+  }
+
+  .nav-links li a.active:not(.nav-cta)::after {
+    background: none;
+    color: var(--accent-primary);
+  }
+
+  .nav-links li a.nav-cta {
+    justify-content: center;
+    min-height: 56px;
+    margin: 1.5rem 0 0;
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+  }
+}
+
+/* Tablette : le contenu du menu reste centré et lisible */
+@media (min-width: 600px) and (max-width: 900px) {
+  .nav-links {
+    padding-left: calc((100vw - 520px) / 2);
+    padding-right: calc((100vw - 520px) / 2);
+  }
 }

@@ -3,8 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="À propos d'Evan Aydaoui — étudiant en Master Médias et Humanités Numériques, chercheur et passionné de sport et de culture numérique." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="description" content="À propos d'Evan Aydaoui — étudiant en Master Médias et Humanités Numériques, passionné de cinéma, de sport et de culture numérique." />
+  <meta name="author" content="Evan Aydaoui" />
+  <meta name="theme-color" content="#2C4A7C" />
+  <link rel="canonical" href="https://babou2106.github.io/BLOG-Evan-Aydaoui-Master-/a-propos.html" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="À propos — Evan Aydaoui" />
+  <meta property="og:description" content="Parcours, recherche et centres d'intérêt d'Evan Aydaoui." />
+  <meta property="og:url" content="https://babou2106.github.io/BLOG-Evan-Aydaoui-Master-/a-propos.html" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta name="twitter:card" content="summary" />
   <title>À propos — Evan Aydaoui</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/nav.css" />
   <link rel="stylesheet" href="css/cards.css" />
@@ -50,12 +62,15 @@
         <div class="about-grid">
 
           <!-- Colonne photo -->
+          <!-- Autoportrait : dépose la photo dans assets/img/profil/autoportrait.jpg
+               (via le dossier images/) et elle remplacera automatiquement
+               ce placeholder, sans rien changer au code. -->
           <div class="about-photo-wrapper">
-            <div class="about-photo-placeholder">
+            <div class="about-photo-placeholder" data-img="assets/img/profil/autoportrait.jpg">
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
               </svg>
-              <span>Photo à venir</span>
+              <span>Autoportrait — photo à venir</span>
             </div>
           </div>
 
@@ -73,35 +88,48 @@
               En dehors de l'université, je suis moi-même pratiquant de JJB, ce qui nourrit ma réflexion d'une perspective à la fois analytique et incarnée.
             </p>
 
+            <h2>Autoportrait</h2>
+            <!-- Texte en cours d'écriture avec Evan — à compléter ensemble. -->
+            <p style="font-style: italic;">
+              Texte à venir — en cours de rédaction.
+            </p>
+
             <h2>Parcours académique</h2>
             <div class="timeline">
               <div class="timeline-item">
                 <p class="timeline-date">2024 – 2026</p>
                 <p class="timeline-title">Master Médias & Humanités Numériques</p>
-                <p class="timeline-desc">Spécialisation recherche — mémoire sur la médiatisation du JJB</p>
+                <p class="timeline-desc">Université Nice Côte d'Azur — Spécialisation recherche, mémoire sur la médiatisation du JJB</p>
               </div>
               <div class="timeline-item">
-                <p class="timeline-date">2021 – 2024</p>
-                <p class="timeline-title">Licence — [À compléter]</p>
-                <p class="timeline-desc">Formation en sciences humaines et sociales</p>
+                <p class="timeline-date">2022 – 2025</p>
+                <p class="timeline-title">Licence Information-Communication</p>
+                <p class="timeline-desc">Université Nice Côte d'Azur — Communication web, réalisation de magazines, codage, montage audiovisuel</p>
               </div>
               <div class="timeline-item">
-                <p class="timeline-date">À venir</p>
-                <p class="timeline-title">Expériences professionnelles</p>
-                <p class="timeline-desc">Stages, projets, collaborations — à renseigner</p>
+                <p class="timeline-date">2019 – 2022</p>
+                <p class="timeline-title">Baccalauréat général — HGGSP et LLCER Anglais</p>
+                <p class="timeline-desc">Lycée Bristol</p>
+              </div>
+              <div class="timeline-item">
+                <p class="timeline-date">Août 2024 – Aujourd'hui</p>
+                <p class="timeline-title">Agent d'accueil — Basic Fit</p>
+                <p class="timeline-desc">Accueil, conseil et gestion des abonnements de la clientèle</p>
+              </div>
+              <div class="timeline-item">
+                <p class="timeline-date">Avril 2024 – Juillet 2024</p>
+                <p class="timeline-title">Chargé de communication — A3FA</p>
+                <p class="timeline-desc">Réseaux sociaux, création de contenus et organisation d'événements</p>
               </div>
             </div>
 
             <h2>Centres d'intérêt & domaines de recherche</h2>
             <div class="interests-grid">
-              <div class="interest-tag"><span class="interest-tag-dot"></span> Sociologie des médias</div>
+              <div class="interest-tag"><span class="interest-tag-dot"></span> Cinéma</div>
               <div class="interest-tag"><span class="interest-tag-dot"></span> Sports de combat & MMA</div>
               <div class="interest-tag"><span class="interest-tag-dot"></span> Humanités numériques</div>
-              <div class="interest-tag"><span class="interest-tag-dot"></span> Réseaux sociaux & sport</div>
-              <div class="interest-tag"><span class="interest-tag-dot"></span> Cultural studies</div>
-              <div class="interest-tag"><span class="interest-tag-dot"></span> Jiu-Jitsu Brésilien</div>
-              <div class="interest-tag"><span class="interest-tag-dot"></span> Analyse de discours</div>
-              <div class="interest-tag"><span class="interest-tag-dot"></span> Identités sportives</div>
+              <div class="interest-tag"><span class="interest-tag-dot"></span> Voyages</div>
+              <div class="interest-tag"><span class="interest-tag-dot"></span> Podcasts</div>
             </div>
 
             <h2>Ce blog</h2>
@@ -117,6 +145,48 @@
               <a href="contact.html" class="btn btn-outline">Me contacter</a>
             </div>
 
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= GALERIE PHOTO ======= -->
+    <!-- Dépose tes photos dans assets/img/galerie/ sous les noms
+         photo-1.jpg à photo-6.jpg (via le dossier images/) et elles
+         remplaceront automatiquement ces placeholders. -->
+    <section class="section section-bg-white">
+      <div class="container">
+        <div class="section-header">
+          <p class="hero-label">En images</p>
+          <h2 class="section-title">Galerie photo</h2>
+          <div class="separator"></div>
+          <p class="section-subtitle">Quelques photos — à venir.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item" data-img="assets/img/galerie/photo-1.jpg">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Photo à venir</span>
+          </div>
+          <div class="gallery-item" data-img="assets/img/galerie/photo-2.jpg">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Photo à venir</span>
+          </div>
+          <div class="gallery-item" data-img="assets/img/galerie/photo-3.jpg">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Photo à venir</span>
+          </div>
+          <div class="gallery-item" data-img="assets/img/galerie/photo-4.jpg">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Photo à venir</span>
+          </div>
+          <div class="gallery-item" data-img="assets/img/galerie/photo-5.jpg">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Photo à venir</span>
+          </div>
+          <div class="gallery-item" data-img="assets/img/galerie/photo-6.jpg">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Photo à venir</span>
           </div>
         </div>
       </div>
@@ -147,6 +217,11 @@
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
               </svg>
             </a>
+            <a href="https://letterboxd.com/babou2106/" target="_blank" rel="noopener noreferrer" aria-label="Letterboxd">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="7" cy="12" r="5.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="17" cy="12" r="5.5"/>
+              </svg>
+            </a>
           </div>
         </div>
         <div class="footer-col">
@@ -162,6 +237,7 @@
         <div class="footer-col">
           <h4>Catégories</h4>
           <ul>
+            <li><a href="articles.html">Cinéma</a></li>
             <li><a href="articles.html">Recherche</a></li>
             <li><a href="articles.html">Médias</a></li>
             <li><a href="articles.html">Numérique</a></li>
@@ -180,6 +256,7 @@
     </div>
   </footer>
 
+  <script src="js/film.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

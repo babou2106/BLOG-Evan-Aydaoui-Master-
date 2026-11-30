@@ -37,11 +37,11 @@
   }
 
   .card-featured {
-    grid-template-columns: 1fr;
+    grid-template-columns: 220px 1fr;
   }
 
-  .card-featured .card-image {
-    min-height: 200px;
+  .card-featured .card-body {
+    padding: 1.75rem;
   }
 
   .contact-layout {
@@ -63,48 +63,7 @@
    RESPONSIVE — MOBILE (< 768px)
    ========================================= */
 @media (max-width: 768px) {
-  /* NAV BURGER */
-  .nav-burger {
-    display: flex;
-  }
-
-  .nav-links {
-    position: fixed;
-    top: 68px;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: var(--bg-main);
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 2rem;
-    gap: 0.5rem;
-    transform: translateX(100%);
-    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-    border-top: 1px solid var(--separator);
-    z-index: 999;
-    overflow-y: auto;
-  }
-
-  .nav-links.nav-open {
-    transform: translateX(0);
-  }
-
-  .nav-links li {
-    width: 100%;
-  }
-
-  .nav-links li a {
-    display: block;
-    padding: 0.9rem 1rem;
-    font-size: 1.05rem;
-    border-radius: 8px;
-  }
-
-  .nav-links li a.nav-cta {
-    margin-left: 0;
-    margin-top: 0.5rem;
-  }
+  /* (le menu de navigation mobile est dans nav.css) */
 
   /* HERO */
   .hero {
@@ -126,10 +85,6 @@
   }
 
   /* GRILLES → 1 colonne */
-  .articles-grid {
-    grid-template-columns: 1fr;
-  }
-
   .interests-grid {
     grid-template-columns: 1fr;
   }
@@ -188,6 +143,69 @@
 }
 
 /* =========================================
+   RESPONSIVE — TÉLÉPHONE (< 560px)
+   Cartes en liste : affiche à gauche, texte à droite
+   ========================================= */
+@media (max-width: 560px) {
+  .articles-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .article-card {
+    flex-direction: row;
+  }
+
+  .article-card > .card-image {
+    width: 112px;
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+
+  .article-card .card-body,
+  .card-featured .card-body {
+    padding: 1rem;
+    min-width: 0;
+  }
+
+  .article-card .card-cat,
+  .card-featured .card-cat {
+    margin-bottom: 0.5rem;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+  }
+
+  .article-card .card-title {
+    font-size: 1rem;
+  }
+
+  .article-card .card-excerpt,
+  .card-featured .card-excerpt {
+    font-size: 0.82rem;
+    -webkit-line-clamp: 2;
+    margin-bottom: 0.75rem;
+  }
+
+  .article-card .card-footer,
+  .card-featured .card-footer {
+    padding-top: 0.6rem;
+  }
+
+  .card-featured {
+    grid-template-columns: 112px 1fr;
+    margin-bottom: 1rem;
+  }
+
+  .card-featured .card-title {
+    font-size: 1.1rem;
+  }
+
+  .card-featured .card-image {
+    align-self: start;
+  }
+}
+
+/* =========================================
    RESPONSIVE — TRÈS PETIT (< 480px)
    ========================================= */
 @media (max-width: 480px) {
@@ -209,5 +227,27 @@
 
   .section-title {
     font-size: 1.6rem;
+  }
+}
+
+/* =========================================
+   RESPONSIVE — BANDEAU & GALERIE (ajout)
+   ========================================= */
+@media (max-width: 768px) {
+  .site-banner {
+    min-height: 420px;
+  }
+
+  .site-banner-title-bar {
+    padding: 2.5rem 1.25rem 1.25rem;
+  }
+
+  .site-banner-subtitle {
+    font-size: 0.85rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
   }
 }
