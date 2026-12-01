@@ -1220,3 +1220,24 @@ ul {
   font-size: 0.95rem;
   color: rgba(255, 255, 255, 0.82);
 }
+
+/* =========================================
+   LIENS DANS LE TEXTE (À propos, Mémoire…)
+   Les liens internes/externes ajoutés dans la
+   prose doivent rester visibles, pas juste
+   cliquables : couleur accent + soulignement.
+   ========================================= */
+.about-content p a,
+.memoire-main p a,
+.sidebar-info-value a {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color var(--transition);
+}
+
+.about-content p a:hover,
+.memoire-main p a:hover,
+.sidebar-info-value a:hover {
+  color: var(--accent-secondary);
+}
